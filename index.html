@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Valantine</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💘</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      padding: 25px;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+      animation: pop 0.8s ease;
+      position: relative;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d6d;
+      margin-bottom: 10px;
+      animation: floatText 3s ease-in-out infinite;
+    }
+
+    @keyframes floatText {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+
+    .proposal-gif {
+      width: 180px;
+      margin: 10px auto 15px;
+      display: block;
+    }
+
+    p {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: absolute;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .yes:hover {
+      transform: translateX(-50%) scale(1.1);
+      box-shadow: 0 0 15px #ff4d6d;
+    }
+
+    /* NO BUTTON FIXED TWO POSITIONS */
+    .no {
+      background: #ddd;
+      top: 20px;
+      left: 10px; /* starting at left corner */
+    }
+
+    /* RESULT TEXT EFFECTS */
+    .wave {
+      font-size: 17px;
+      font-weight: 600;
+      animation: waveColor 3s infinite;
+    }
+
+    @keyframes waveColor {
+      0% { color: #ff4d6d; }
+      25% { color: #ff9f1c; }
+      50% { color: #ff6f91; }
+      75% { color: #845ec2; }
+      100% { color: #ff4d6d; }
+    }
+
+    .heartbeat {
+      font-size: 16px;
+      color: #ff4d6d;
+      animation: heartbeat 1.4s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.12); }
+      60% { transform: scale(1); }
+    }
+
+    .float {
+      font-size: 16px;
+      color: #ff758f;
+      animation: floatText 2.5s infinite;
+    }
+
+    .shimmer {
+      font-size: 16px;
+      background: linear-gradient(90deg, #ff4d6d, #ffc371, #ff4d6d);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 2.5s infinite;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 0%; }
+      to { background-position: 200%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="content">
+    <h1>Malki 💖</h1>
+
+    <!-- YOUR TENOR GIF -->
+    <img class="proposal-gif"
+      src="https://media.tenor.com/Zi4qJDsmIJEAAAAi/be-my-valentine-valentines-day.gif"
+      alt="Be My Valentine">
+
+    <p>Will you be my Valentine? 🌹</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">Yes 💘</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    // NO BUTTON ONLY JUMPS BETWEEN LEFT AND RIGHT CORNERS
+    const noBtn = document.getElementById("noBtn");
+    let isLeft = true; // starts on left
+
+    noBtn.addEventListener("mouseenter", () => {
+      if(isLeft){
+        noBtn.style.left = "calc(100% - " + noBtn.offsetWidth + "px - 10px)";
+      } else {
+        noBtn.style.left = "10px";
+      }
+      isLeft = !isLeft;
+    });
+
+    // YES BUTTON CLICK -> RESULT PAGE
+    function yesClicked() {
+      document.getElementById("content").innerHTML = `
+        <h1>Yeah..! I knew you'll say Yes..😀😘 💖</h1>
+
+        <img class="proposal-gif"
+          src="https://media.tenor.com/WPr9HTuCouYAAAAi/happy-yes.gif"
+          alt="Love">
+
+        <p class="wave">Malki just stole Hasitha’s heart forever 😍</p>
+        <p class="heartbeat">Officially: Valentine secured 💘</p>
+        <p class="float">Unlimited hugs, kisses & love unlocked 🔓❤️</p>
+        <p class="shimmer">Thank you for choosing meeee 🥹💖</p>
+        <p style="font-size:22px;">✨💑💖💑✨</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
